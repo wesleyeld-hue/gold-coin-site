@@ -1,104 +1,323 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="pt-BR">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>GOLD COIN | Official Website</title>
+<meta name="theme-color" content="#080706">
+<meta name="description" content="GOLD COIN (GOLD): informações oficiais do token na BNB Smart Chain, tokenomics, contrato e como comprar.">
+<title>GOLD COIN | Site Oficial</title>
 <style>
+:root {
+--bg: #080706;
+--panel: #11100d;
+--gold: #f5c342;
+--gold-light: #ffe9a0;
+--gold-dark: #9a6508;
+--text: #f7f3e9;
+--muted: #b9b2a2;
+--line: rgba(245,195,66,.34);
+--max: 1160px;
+}
 * { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
 body {
 margin: 0;
-font-family: Arial, sans-serif;
-background: #101014;
-color: #fff;
-text-align: center;
+color: var(--text);
+background:
+radial-gradient(ellipse at 78% 9%, rgba(157,95,8,.18), transparent 32rem),
+radial-gradient(ellipse at 12% 55%, rgba(120,75,5,.10), transparent 28rem),
+var(--bg);
+font-family: Arial, Helvetica, sans-serif;
+line-height: 1.6;
 }
-header { padding: 55px 20px 30px; }
-.coin {
-width: 145px;
-height: 145px;
-margin: auto;
-border-radius: 50%;
-display: grid;
-place-items: center;
-background: radial-gradient(circle, #ffe58a, #b87908 65%, #442800);
-border: 5px solid #f6c64b;
-box-shadow: 0 0 35px #b8790870;
-font-size: 75px;
+a { color: inherit; }
+.wrap { width: min(var(--max), calc(100% - 40px)); margin: 0 auto; }
+.topbar {
+position: sticky; top: 0; z-index: 20;
+background: rgba(5,5,4,.94);
+border-bottom: 1px solid var(--line);
+backdrop-filter: blur(12px);
 }
-h1 { color: #f5c451; font-size: 42px; margin-bottom: 8px; }
-.subtitle { color: #ccc; }
-main { max-width: 760px; margin: auto; padding: 20px; }
-section {
-background: #202027;
-border: 1px solid #57451f;
-border-radius: 14px;
-padding: 25px;
-margin: 18px 0;
+.nav {
+min-height: 72px; display: flex; align-items: center;
+justify-content: space-between; gap: 24px;
 }
-h2 { color: #f5c451; }
-.data { color: #ddd; line-height: 2; overflow-wrap: anywhere; }
-a { color: #f5c451; }
-.button {
-display: inline-block;
-background: #dba72e;
-color: #17120a;
-padding: 14px 23px;
-border-radius: 8px;
-text-decoration: none;
-font-weight: bold;
-margin: 8px;
+.brand {
+display: inline-flex; align-items: center; gap: 10px;
+text-decoration: none; color: var(--gold-light);
+font-family: Georgia, serif; font-size: 22px; font-weight: 700;
+white-space: nowrap;
 }
-footer { padding: 30px; color: #999; font-size: 13px; }
+.brand img { width: 38px; height: 38px; object-fit: contain; }
+.navlinks { display: flex; align-items: center; gap: 23px; }
+.navlinks a {
+color: #eee8d9; text-decoration: none; font-size: 14px;
+transition: color .2s;
+}
+.navlinks a:hover { color: var(--gold); }
+.hero {
+min-height: 520px; display: grid; grid-template-columns: 1.05fr .95fr;
+align-items: center; gap: 34px; padding: 64px 0 48px;
+position: relative;
+}
+.eyebrow {
+color: var(--gold); text-transform: uppercase; letter-spacing: .2em;
+font-size: 12px; font-weight: 700;
+}
+h1, h2, h3 { font-family: Georgia, 'Times New Roman', serif; }
+h1 {
+margin: 12px 0 16px; color: var(--gold-light);
+font-size: clamp(48px, 7vw, 82px); line-height: .98;
+text-shadow: 0 4px 30px rgba(245,195,66,.18);
+}
+.lead { max-width: 570px; color: #ddd5c4; font-size: clamp(18px, 2vw, 23px); }
+.hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
+.btn {
+display: inline-flex; align-items: center; justify-content: center; gap: 9px;
+min-height: 48px; padding: 12px 22px; border-radius: 999px;
+border: 1px solid var(--gold); text-decoration: none; font-weight: 700;
+transition: transform .2s, box-shadow .2s, background .2s;
+}
+.btn:hover { transform: translateY(-2px); box-shadow: 0 0 24px rgba(245,195,66,.2); }
+.btn-primary { color: #171006; background: linear-gradient(135deg, #ffe58b, #e7a900 60%, #b87908); border: 0; }
+.btn-outline { color: var(--gold-light); background: rgba(0,0,0,.25); }
+.hero-art { display: grid; place-items: center; min-width: 0; }
+.hero-art img {
+width: min(100%, 490px); aspect-ratio: 1; object-fit: contain;
+filter: drop-shadow(0 12px 35px rgba(220,150,20,.24));
+}
+.stats {
+display: grid; grid-template-columns: 1.4fr repeat(4, 1fr);
+gap: 12px; padding: 0 0 54px;
+}
+.stat {
+min-height: 116px; display: flex; flex-direction: column;
+justify-content: center; align-items: center; text-align: center;
+padding: 18px 12px; border: 1px solid var(--line);
+border-radius: 16px; background: linear-gradient(145deg, rgba(37,29,12,.78), rgba(10,9,7,.9));
+}
+.stat strong { display: block; color: var(--gold-light); font-size: clamp(19px, 2.4vw, 26px); }
+.stat span { color: var(--muted); font-size: 13px; }
+.section { padding: 64px 0; border-top: 1px solid rgba(245,195,66,.16); }
+.section-title { color: var(--gold-light); font-size: clamp(30px, 4vw, 42px); margin: 0 0 14px; }
+.section-intro { max-width: 720px; color: var(--muted); margin: 0 0 30px; }
+.about-grid { display: grid; grid-template-columns: 1.1fr .9fr; gap: 35px; align-items: center; }
+.about-visual {
+min-height: 230px; display: grid; place-items: center;
+border: 1px solid var(--line); border-radius: 22px;
+background: radial-gradient(circle, rgba(210,145,17,.18), rgba(15,12,7,.4) 65%);
+color: var(--gold); font-size: 28px; text-align: center; padding: 25px;
+}
+.about-visual span { display: block; font-family: Georgia, serif; font-size: 26px; }
+.token-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; }
+.panel {
+padding: 28px; border: 1px solid var(--line); border-radius: 18px;
+background: linear-gradient(145deg, rgba(28,24,16,.9), rgba(12,11,9,.96));
+}
+.allocation { display: grid; gap: 17px; margin-top: 20px; }
+.allocation-row { display: grid; grid-template-columns: 12px 1fr auto; align-items: center; gap: 12px; color: #e8e1d3; }
+.swatch { width: 12px; height: 30px; border-radius: 5px; background: var(--gold); }
+.swatch.s2 { opacity: .78; }
+.swatch.s3 { opacity: .58; }
+.swatch.s4 { opacity: .38; }
+.allocation-row strong { color: var(--gold-light); }
+.contract {
+padding: 16px; border: 1px solid var(--line); border-radius: 12px;
+color: var(--gold-light); overflow-wrap: anywhere; background: #090806;
+font-family: monospace; font-size: 14px;
+}
+.copy-btn {
+margin-top: 14px; cursor: pointer; border: 1px solid var(--gold);
+color: var(--gold-light); background: transparent; border-radius: 999px;
+padding: 10px 18px; font-weight: 700;
+}
+.steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
+.step {
+border: 1px solid var(--line); border-radius: 16px;
+padding: 22px 18px; background: rgba(22,18,10,.72);
+}
+.step b {
+display: inline-grid; place-items: center; width: 32px; height: 32px;
+border-radius: 50%; background: var(--gold); color: #171006; margin-bottom: 12px;
+}
+.step h3 { color: var(--gold-light); margin: 0 0 8px; font-size: 20px; }
+.step p { color: var(--muted); margin: 0; font-size: 14px; }
+.notice {
+margin-top: 22px; color: var(--muted); font-size: 13px;
+border-left: 3px solid var(--gold-dark); padding: 10px 14px;
+}
+.community {
+text-align: center; padding: 55px 20px;
+background: radial-gradient(ellipse at center, rgba(170,111,8,.16), transparent 65%);
+}
+.community p { color: var(--muted); }
+footer { border-top: 1px solid var(--line); padding: 28px 0; color: #958d7d; font-size: 13px; }
+.footer-inner { display: flex; justify-content: space-between; gap: 20px; flex-wrap: wrap; }
+.footer-links { display: flex; gap: 18px; flex-wrap: wrap; }
+.footer-links a { color: var(--gold-light); text-decoration: none; }
+@media (max-width: 850px) {
+.nav { align-items: flex-start; flex-direction: column; padding: 15px 0; gap: 12px; }
+.navlinks { width: 100%; overflow-x: auto; padding-bottom: 5px; gap: 18px; }
+.navlinks a { white-space: nowrap; }
+.hero { grid-template-columns: 1fr; text-align: center; padding-top: 48px; gap: 20px; }
+.lead { margin-left: auto; margin-right: auto; }
+.hero-actions { justify-content: center; }
+.hero-art img { width: min(82vw, 420px); }
+.stats { grid-template-columns: repeat(2, 1fr); }
+.stat:first-child { grid-column: 1 / -1; }
+.about-grid, .token-grid { grid-template-columns: 1fr; }
+.steps { grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 480px) {
+.wrap { width: min(100% - 28px, var(--max)); }
+.brand { font-size: 20px; }
+.stats { gap: 8px; }
+.stat { min-height: 100px; padding: 12px 8px; }
+.steps { grid-template-columns: 1fr; }
+.panel { padding: 21px 17px; }
+.section { padding: 48px 0; }
+.footer-inner { flex-direction: column; }
+}
 </style>
 </head>
 <body>
-<header>
-<div class="coin">☘</div>
-<h1>GOLD COIN</h1>
-<p class="subtitle">Official Digital Token Project</p>
-</header>
-<main>
-<section>
-<h2>About GOLD COIN</h2>
-<p class="data">
-GOLD COIN (GOLD) is a digital token deployed on
-the BNB Smart Chain. It has a fixed total supply
-of 100 million tokens and supports peer-to-peer
-transfers and digital asset transactions.
-</p>
-</section>
-<section>
-<h2>Token Information</h2>
-<div class="data">
-<p><strong>Name:</strong> GOLD COIN</p>
-<p><strong>Symbol:</strong> GOLD</p>
-<p><strong>Network:</strong> BNB Smart Chain</p>
-<p><strong>Total Supply:</strong> 100,000,000 GOLD</p>
-<p><strong>Decimals:</strong> 18</p>
+<div class="topbar">
+<nav class="nav wrap" aria-label="Navegação principal">
+<a class="brand" href="#inicio">
+<img src="gold-coin-logo.svg" alt="" onerror="this.style.display='none'">
+GOLD COIN
+</a>
+<div class="navlinks">
+<a href="#inicio">Início</a>
+<a href="#sobre">Sobre</a>
+<a href="#tokenomics">Tokenomics</a>
+<a href="#comprar">Como comprar</a>
+<a href="#contrato">Contrato</a>
 </div>
-<a class="button"
-href="https://bscscan.com/token/0xe897fdEa5dF68baEDC55c12bcA7e033B6FC4361E"
-target="_blank">View Contract on BscScan</a>
+</nav>
+</div>
+
+<header class="hero wrap" id="inicio">
+<div>
+<div class="eyebrow">Ativo digital • BNB Smart Chain</div>
+<h1>GOLD COIN</h1>
+<p class="lead">Um token digital na BNB Smart Chain, com oferta fixa de 100 milhões de unidades.</p>
+<div class="hero-actions">
+<a class="btn btn-primary" href="https://pancakeswap.finance/swap?outputCurrency=0xe897fdEa5dF68baEDC55c12bcA7e033B6FC4361E" target="_blank" rel="noopener noreferrer">⇄ Comprar GOLD</a>
+<a class="btn btn-outline" href="https://bscscan.com/token/0xe897fdEa5dF68baEDC55c12bcA7e033B6FC4361E" target="_blank" rel="noopener noreferrer">Ver contrato no BscScan ↗</a>
+</div>
+</div>
+<div class="hero-art">
+<!-- A imagem da moeda será adicionada ao repositório como gold-coin.png -->
+<img src="gold-coin.png" alt="Moeda oficial GOLD COIN com trevo dourado" onerror="this.style.display='none'">
+</div>
+</header>
+
+<div class="stats wrap" aria-label="Resumo do token">
+<div class="stat"><span>Oferta total</span><strong>100.000.000 GOLD</strong></div>
+<div class="stat"><span>Distribuição pública</span><strong>40%</strong></div>
+<div class="stat"><span>Reserva do projeto</span><strong>30%</strong></div>
+<div class="stat"><span>Liquidez futura</span><strong>20%</strong></div>
+<div class="stat"><span>Desenvolvimento / comunidade</span><strong>10%</strong></div>
+</div>
+
+<main>
+<section class="section" id="sobre">
+<div class="wrap about-grid">
+<div>
+<div class="eyebrow">Conheça o projeto</div>
+<h2 class="section-title">Sobre a GOLD COIN</h2>
+<p class="section-intro">GOLD COIN (GOLD) é um token digital criado na BNB Smart Chain. O contrato define uma oferta total fixa de 100.000.000 GOLD, sem função de emissão adicional descrita no modelo apresentado.</p>
+<p class="section-intro">Consulte sempre o endereço oficial do contrato antes de realizar qualquer operação. Tokens com nomes ou símbolos semelhantes podem ser projetos diferentes.</p>
+</div>
+<div class="about-visual">
+<div>✧<span>GOLD COIN</span><small>BNB SMART CHAIN</small></div>
+</div>
+</div>
 </section>
-<section>
-<h2>Official Contract Address</h2>
-<p class="data">
-0xe897fdEa5dF68baEDC55c12bcA7e033B6FC4361E
-</p>
+
+<section class="section" id="tokenomics">
+<div class="wrap">
+<div class="eyebrow">Distribuição planejada</div>
+<h2 class="section-title">Tokenomics</h2>
+<p class="section-intro">Distribuição definida para a oferta total de 100 milhões de GOLD.</p>
+<div class="token-grid">
+<div class="panel">
+<h3>Oferta total</h3>
+<div style="font-family:Georgia,serif;color:var(--gold-light);font-size:42px;font-weight:bold">100M <small style="font-size:18px">GOLD</small></div>
+<p style="color:var(--muted);margin-bottom:0">Quantidade fixa de tokens.</p>
+</div>
+<div class="panel">
+<h3>Alocação</h3>
+<div class="allocation">
+<div class="allocation-row"><i class="swatch"></i><span>Distribuição pública</span><strong>40% · 40M</strong></div>
+<div class="allocation-row"><i class="swatch s2"></i><span>Reserva do projeto</span><strong>30% · 30M</strong></div>
+<div class="allocation-row"><i class="swatch s3"></i><span>Liquidez futura</span><strong>20% · 20M</strong></div>
+<div class="allocation-row"><i class="swatch s4"></i><span>Desenvolvimento / comunidade</span><strong>10% · 10M</strong></div>
+</div>
+</div>
+</div>
+</div>
 </section>
-<section>
-<h2>Contact</h2>
-<p class="data">
-</p>
+
+<section class="section" id="contrato">
+<div class="wrap">
+<div class="eyebrow">Rede BNB Smart Chain</div>
+<h2 class="section-title">Contrato oficial</h2>
+<p class="section-intro">Confira o endereço com atenção antes de importar ou negociar o token.</p>
+<div class="panel">
+<div class="contract" id="contractAddress">0xe897fdEa5dF68baEDC55c12bcA7e033B6FC4361E</div>
+<button class="copy-btn" type="button" id="copyContract">Copiar endereço</button>
+<p><a class="btn btn-outline" href="https://bscscan.com/token/0xe897fdEa5dF68baEDC55c12bcA7e033B6FC4361E" target="_blank" rel="noopener noreferrer">Consultar no BscScan ↗</a></p>
+<p style="color:var(--muted);font-size:13px;margin-bottom:0">Rede: BNB Smart Chain · Símbolo: GOLD · Decimais: 18</p>
+</div>
+</div>
+</section>
+
+<section class="section" id="comprar">
+<div class="wrap">
+<div class="eyebrow">Guia informativo</div>
+<h2 class="section-title">Como comprar GOLD</h2>
+<p class="section-intro">Antes de negociar, confirme a rede e o endereço oficial do contrato. A negociação envolve riscos e pode resultar em perda de recursos.</p>
+<div class="steps">
+<article class="step"><b>1</b><h3>Prepare sua carteira</h3><p>Use uma carteira compatível com a BNB Smart Chain, como MetaMask ou Trust Wallet.</p></article>
+<article class="step"><b>2</b><h3>Tenha BNB na rede</h3><p>É necessário BNB na BNB Smart Chain para pagar as taxas de rede.</p></article>
+<article class="step"><b>3</b><h3>Acesse a PancakeSwap</h3><p>Conecte sua carteira e confira se o token selecionado usa o contrato oficial indicado nesta página.</p></article>
+<article class="step"><b>4</b><h3>Revise antes de trocar</h3><p>Confira valores, slippage, taxas e endereço do token antes de confirmar a transação.</p></article>
+</div>
+<div class="notice">A presença de um botão de negociação não representa recomendação de compra, garantia de liquidez ou promessa de valorização. Verifique os riscos por conta própria.</div>
+<p style="text-align:center;margin-top:28px"><a class="btn btn-primary" href="https://pancakeswap.finance/swap?outputCurrency=0xe897fdEa5dF68baEDC55c12bcA7e033B6FC4361E" target="_blank" rel="noopener noreferrer">Abrir PancakeSwap ↗</a></p>
+</div>
+</section>
+
+<section class="community">
+<div class="wrap">
+<div class="eyebrow">GOLD COIN</div>
+<h2 class="section-title">Acompanhe o projeto</h2>
+<p>Consulte os canais oficiais e acompanhe as atualizações do projeto.</p>
+<a class="btn btn-outline" href="https://bscscan.com/token/0xe897fdEa5dF68baEDC55c12bcA7e033B6FC4361E" target="_blank" rel="noopener noreferrer">Acompanhar no BscScan ↗</a>
+</div>
 </section>
 </main>
 <footer>
-GOLD COIN — Official Project Website<br>
-Digital asset information and blockchain transparency.
-<br><br>
-GOLD COIN is not represented as gold-backed or
-redeemable for physical gold.
+<div class="wrap footer-inner">
+<div><strong style="color:var(--gold-light)">GOLD COIN</strong><br>Site oficial do projeto</div>
+<div>© <span id="year"></span> GOLD COIN. Informações para fins informativos.</div>
+<div>GOLD COIN não é apresentada como lastreada em ouro nem resgatável por ouro físico.</div>
+</div>
 </footer>
+
+<script>
+document.getElementById("year").textContent = new Date().getFullYear();
+document.getElementById("copyContract").addEventListener("click", async function () {
+const address = document.getElementById("contractAddress").textContent.trim();
+try {
+await navigator.clipboard.writeText(address);
+this.textContent = "Endereço copiado!";
+} catch (error) {
+this.textContent = "Copie o endereço acima";
+}
+});
+</script>
 </body>
 </html>
